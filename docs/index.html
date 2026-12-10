@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" data-title-es="Test de capacidades cognitivas (orientativo)" data-title-en="Cognitive abilities test (indicative)">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test de capacidades cognitivas (orientativo)</title>
+<meta name="description" content="Test de inteligencia gratuito y orientativo basado en el modelo CHC y la teoría de respuesta al ítem. Sin registro ni recogida de datos. Free, indicative intelligence test.">
+<script>try{var l=new URL(location).searchParams.get("lang")||localStorage.getItem("ti-lang")||((navigator.language||"es").toLowerCase().indexOf("es")===0?"es":"en");document.documentElement.lang=l}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a href="./" class="brand"><span data-lang="es">Test de capacidades cognitivas</span><span data-lang="en">Cognitive abilities test</span></a>
+  <nav>
+    <a href="metodologia.html"><span data-lang="es">Metodología</span><span data-lang="en">Methodology</span></a>
+    <a href="privacidad.html"><span data-lang="es">Privacidad</span><span data-lang="en">Privacy</span></a>
+    <a href="aviso-legal.html"><span data-lang="es">Aviso legal</span><span data-lang="en">Legal notice</span></a>
+    <div class="langswitch" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="es" lang="es">ES</button><button type="button" data-set-lang="en" lang="en">EN</button></div>
+  </nav>
+</header>
+
+<main id="app">
+  <section class="hero">
+    <div>
+      <h1><span data-lang="es">Mide cómo razonas, con su margen de error</span><span data-lang="en">Measure how you reason, margin of error included</span></h1>
+      <p class="lead" data-lang="es">Un test adaptativo de unos 40 minutos basado en el modelo CHC. Al terminar recibes un informe con tu puntuación, su intervalo de confianza y tu perfil en cuatro áreas.</p>
+      <p class="lead" data-lang="en">An adaptive test of about 40 minutes based on the CHC model. At the end you get a report with your score, its confidence interval and your profile across four areas.</p>
+      <a class="btn" href="#empezar"><span data-lang="es">Empezar el test</span><span data-lang="en">Start the test</span></a>
+      <p class="facts" data-lang="es">Gratis, sin registro y sin recoger datos: todo se calcula en tu navegador.</p>
+      <p class="facts" data-lang="en">Free, no sign-up and no data collection: everything is computed in your browser.</p>
+    </div>
+    <figure class="puzzle" id="hero-puzzle">
+      <figcaption><span data-lang="es">Prueba una. ¿Qué figura completa la casilla vacía?</span><span data-lang="en">Try one. Which figure completes the empty cell?</span></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2><span data-lang="es">Cómo es el test</span><span data-lang="en">What the test involves</span></h2>
+    <ol class="parts">
+      <li><b data-lang="es">Matrices</b><b data-lang="en">Matrices</b><span data-lang="es">Completar patrones visuales.</span><span data-lang="en">Complete visual patterns.</span></li>
+      <li><b data-lang="es">Series numéricas</b><b data-lang="en">Number series</b><span data-lang="es">Descubrir la regla y escribir el número siguiente.</span><span data-lang="en">Find the rule and type the next number.</span></li>
+      <li><b data-lang="es">Series de letras</b><b data-lang="en">Letter series</b><span data-lang="es">Lo mismo, con letras.</span><span data-lang="en">The same, with letters.</span></li>
+      <li><b data-lang="es">Rotación mental</b><b data-lang="en">Mental rotation</b><span data-lang="es">Reconocer una figura girada.</span><span data-lang="en">Recognise a rotated figure.</span></li>
+      <li><b data-lang="es">Razonamiento verbal</b><b data-lang="en">Verbal reasoning</b><span data-lang="es">Analogías, sinónimos y antónimos.</span><span data-lang="en">Analogies, synonyms and opposites.</span></li>
+      <li><b data-lang="es">Dígitos</b><b data-lang="en">Digits</b><span data-lang="es">Recordar secuencias en orden directo e inverso.</span><span data-lang="en">Recall sequences forward and backward.</span></li>
+    </ol>
+  </section>
+
+  <section class="startsheet" id="empezar">
+    <div>
+      <h2><span data-lang="es">Antes de empezar</span><span data-lang="en">Before you start</span></h2>
+      <ul data-lang="es">
+        <li>Reserva unos 40 minutos seguidos en un lugar tranquilo.</li>
+        <li>Hazlo sin ayuda, calculadora, papel ni buscadores.</li>
+        <li>Mejor en ordenador o tableta. No recargues la página: perderías el progreso.</li>
+        <li>Cada parte empieza con un ejemplo de práctica y cada pregunta tiene tiempo límite.</li>
+      </ul>
+      <ul data-lang="en">
+        <li>Set aside about 40 uninterrupted minutes somewhere quiet.</li>
+        <li>No help, calculator, paper or search engines.</li>
+        <li>A computer or tablet works best. Don't reload the page or you'll lose your progress.</li>
+        <li>Each part starts with a practice example and each question has a time limit.</li>
+      </ul>
+      <div class="note">
+        <p data-lang="es"><b>Aviso:</b> este test es orientativo y con fines informativos y educativos. Sus resultados <b>no son datos médicos ni clínicos</b>, no son un diagnóstico y no deben usarse para decisiones médicas, psicológicas, educativas, laborales ni legales. Para una evaluación formal, consulta con un psicólogo colegiado.</p>
+        <p data-lang="en"><b>Notice:</b> this test is indicative and for informational and educational purposes. Its results <b>are not medical or clinical data</b>, are not a diagnosis and must not be used for medical, psychological, educational, employment or legal decisions. For a formal assessment, see a licensed psychologist.</p>
+      </div>
+    </div>
+    <form id="start" class="startform sheet">
+      <label class="check"><input type="checkbox" required><span><span data-lang="es">Tengo 16 años o más.</span><span data-lang="en">I am 16 or older.</span></span></label>
+      <label class="check"><input type="checkbox" required><span><span data-lang="es">Entiendo que el resultado es orientativo, tiene margen de error y no es un diagnóstico.</span><span data-lang="en">I understand the result is indicative, has a margin of error and is not a diagnosis.</span></span></label>
+      <label class="check"><input type="checkbox" required><span><span data-lang="es">Lo haré sin ayuda y sin interrupciones.</span><span data-lang="en">I will take it without help or interruptions.</span></span></label>
+      <label class="field"><span><span data-lang="es">Edad (opcional, solo aparece en tu informe)</span><span data-lang="en">Age (optional, only shown in your report)</span></span>
+        <select id="age"><option value="" id="age-none">Prefiero no indicarla</option><option>16-19</option><option>20-29</option><option>30-39</option><option>40-49</option><option>50-59</option><option>60-69</option><option>70+</option></select></label>
+      <div><button class="btn"><span data-lang="es">Empezar el test</span><span data-lang="en">Start the test</span></button></div>
+      <p id="last" class="small" hidden><a href="?informe"><span data-lang="es">Ver mi último informe de esta sesión</span><span data-lang="en">See my last report from this session</span></a></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-lang="es">Resultado orientativo: no son datos médicos ni clínicos ni un diagnóstico.</p>
+  <p data-lang="en">Indicative result: not medical or clinical data, and not a diagnosis.</p>
+  <p><span data-lang="es">Un proyecto de</span><span data-lang="en">A project by</span> <span data-author>Blocklight</span>. <a data-contact href="mailto:pepelacor847@gmail.com">pepelacor847@gmail.com</a>. <span data-lang="es">Código MIT; ítems y textos CC BY-NC-SA 4.0.</span><span data-lang="en">Code MIT; items and text CC BY-NC-SA 4.0.</span></p>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

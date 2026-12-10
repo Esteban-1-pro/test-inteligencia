@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es" data-title-es="Metodología · Test de capacidades cognitivas" data-title-en="Methodology · Cognitive abilities test">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodología · Test de capacidades cognitivas</title>
+<script>try{var l=new URL(location).searchParams.get("lang")||localStorage.getItem("ti-lang")||((navigator.language||"es").toLowerCase().indexOf("es")===0?"es":"en");document.documentElement.lang=l}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a href="./" class="brand"><span data-lang="es">Test de capacidades cognitivas</span><span data-lang="en">Cognitive abilities test</span></a>
+  <nav>
+    <a href="metodologia.html"><span data-lang="es">Metodología</span><span data-lang="en">Methodology</span></a>
+    <a href="privacidad.html"><span data-lang="es">Privacidad</span><span data-lang="en">Privacy</span></a>
+    <a href="aviso-legal.html"><span data-lang="es">Aviso legal</span><span data-lang="en">Legal notice</span></a>
+    <div class="langswitch" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="es" lang="es">ES</button><button type="button" data-set-lang="en" lang="en">EN</button></div>
+  </nav>
+</header>
+<main><article class="doc sheet">
+<div data-lang="es">
+<h1>Metodología</h1>
+<div class="note"><p><b>Aviso:</b> test orientativo con fines informativos y educativos. Sus resultados no son datos médicos ni clínicos ni un diagnóstico.</p></div>
+<h2>Marco teórico</h2>
+<p>El test sigue el modelo Cattell-Horn-Carroll (CHC) de las capacidades cognitivas. Mide cuatro capacidades amplias que pueden evaluarse con fiabilidad en un navegador: razonamiento fluido (Gf: matrices y series de letras), razonamiento cuantitativo (Gq: series numéricas), procesamiento visoespacial (Gv: rotación mental) y conocimiento verbal (Gc: analogías y vocabulario). La memoria de trabajo (amplitud de dígitos) se informa aparte.</p>
+<h2>Ítems originales</h2>
+<p>Todos los ítems son de creación propia. No se usan ítems de Raven, WAIS, Mensa ni ICAR, cuyas licencias no permiten publicarlos. Las matrices, las series y la rotación se generan por reglas en cada aplicación a partir de una semilla aleatoria, así que cada persona ve una forma distinta. Los ítems verbales proceden de un banco fijo redactado para este test, con versiones propias en español y en inglés (no son traducciones literales).</p>
+<h2>Dificultad a priori (diseño cognitivo)</h2>
+<p>Sin una muestra de población, la dificultad (<i>b</i>) de cada ítem se calcula a partir de sus rasgos de diseño, siguiendo el enfoque de diseño cognitivo (Embretson, 1998) y el modelo logístico lineal (LLTM):</p>
+<ul>
+<li><b>Matrices:</b> <code>b = −2,0 + 0,8·(reglas − 1) + 0,35·(reglas de distribución)</code>, con reglas de progresión o de distribución de tres valores sobre la forma, el número, el relleno y el tamaño. Las 8 opciones siguen un diseño factorial 2×2×2, de modo que la respuesta no se puede deducir por la frecuencia de rasgos.</li>
+<li><b>Series numéricas:</b> doce familias de reglas ordenadas por complejidad (b de −2,2 a 1,7). Respuesta abierta.</li>
+<li><b>Series de letras:</b> ocho familias de reglas (b de −2,0 a 1,4). Respuesta abierta.</li>
+<li><b>Rotación mental:</b> <code>b = −1,5 + 0,009·ángulo + 0,3·(celdas − 5)</code>. La figura es un poliominó quiral y las alternativas incorrectas son su imagen especular.</li>
+<li><b>Verbal:</b> dificultad fijada por juicio experto (frecuencia de uso de las palabras).</li>
+</ul>
+<h2>Modelo de puntuación</h2>
+<ul>
+<li>Modelo logístico de tres parámetros (3PL): <code>P(θ) = c + (1 − c) / (1 + e^(−1,7·a·(θ − b)))</code>. El azar <i>c</i> es 1/(nº de opciones), y 0 en respuesta abierta. Discriminación <i>a</i> de 1,2 a 1,3.</li>
+<li>Estimación bayesiana EAP con distribución previa N(0, 1) en una rejilla de 161 puntos.</li>
+<li>Test adaptativo: cada ítem se genera con la dificultad que maximiza la información según la estimación actual.</li>
+<li>Escala: <code>CI = 100 + 15·θ</code>; percentil = Φ(θ). Se informa entre 55 y 145.</li>
+<li>Intervalo de confianza del 95 %: <code>CI ± 1,96 · 15 · 1,3 · SE(θ)</code>. El factor 1,3 procede de una simulación Monte Carlo con error deliberado en los parámetros, para que el intervalo sea honesto aunque las dificultades a priori no sean exactas.</li>
+<li>Fortalezas y debilidades: solo se señalan cuando la diferencia entre un área y el global supera su error combinado.</li>
+<li>Indicadores de validez: respuestas en menos de 2 s, misma posición elegida repetidamente y tiempos agotados.</li>
+</ul>
+<h2>Precisión esperada</h2>
+<p>En una simulación de 1.500 tests completos con errores en la dificultad de los ítems, el margen real de la medida fue de unos ±6 puntos y el intervalo del informe contuvo el valor verdadero en el 95,8 % de los casos.</p>
+<h2>Limitación principal: sin baremo de población</h2>
+<p>La escala 100/15 es una transformación de la estimación del modelo, no un baremo obtenido con una muestra representativa. Por eso el nivel absoluto puede desviarse varios puntos para todas las personas por igual. Este error no afecta al perfil relativo entre áreas. El test no recoge datos, así que no puede recalibrarse con respuestas reales. Por encima de 130 el test discrimina peor, porque los ítems más difíciles rondan ese nivel.</p>
+<h2>Referencias</h2>
+<ul class="refs">
+<li>Carpenter, P. A., Just, M. A. & Shell, P. (1990). What one intelligence test measures. <i>Psychological Review, 97</i>(3), 404-431.</li>
+<li>Condon, D. M. & Revelle, W. (2014). The International Cognitive Ability Resource. <i>Intelligence, 43</i>, 52-64.</li>
+<li>Embretson, S. E. (1998). A cognitive design system approach to generating valid tests. <i>Psychological Methods, 3</i>(3), 380-396.</li>
+<li>Fischer, G. H. (1973). The linear logistic test model as an instrument in educational research. <i>Acta Psychologica, 37</i>, 359-374.</li>
+<li>International Test Commission (2005). <i>ITC Guidelines on Computer-Based and Internet Delivered Testing</i>.</li>
+<li>McGrew, K. S. (2009). CHC theory and the human cognitive abilities project. <i>Intelligence, 37</i>, 1-10.</li>
+<li>Shepard, R. N. & Metzler, J. (1971). Mental rotation of three-dimensional objects. <i>Science, 171</i>, 701-703.</li>
+</ul>
+</div><div data-lang="en">
+<h1>Methodology</h1>
+<div class="note"><p><b>Notice:</b> indicative test for informational and educational purposes. Its results are not medical or clinical data, and not a diagnosis.</p></div>
+<h2>Theoretical framework</h2>
+<p>The test follows the Cattell-Horn-Carroll (CHC) model of cognitive abilities. It measures four broad abilities that can be assessed reliably in a browser: fluid reasoning (Gf: matrices and letter series), quantitative reasoning (Gq: number series), visual-spatial processing (Gv: mental rotation) and verbal knowledge (Gc: analogies and vocabulary). Working memory (digit span) is reported separately.</p>
+<h2>Original items</h2>
+<p>All items are original. No items from Raven, WAIS, Mensa or ICAR are used, as their licences do not allow publishing them. Matrices, series and rotation items are generated by rules in each session from a random seed, so each person sees a different form. Verbal items come from a fixed bank written for this test, with separate Spanish and English versions (not literal translations).</p>
+<h2>A priori difficulty (cognitive design)</h2>
+<p>Without a population sample, each item's difficulty (<i>b</i>) is computed from its design features, following the cognitive design approach (Embretson, 1998) and the linear logistic test model (LLTM):</p>
+<ul>
+<li><b>Matrices:</b> <code>b = −2.0 + 0.8·(rules − 1) + 0.35·(distribution rules)</code>, with progression or three-value distribution rules over shape, number, fill and size. The 8 options follow a 2×2×2 factorial design, so the answer cannot be inferred from feature frequency.</li>
+<li><b>Number series:</b> twelve rule families ordered by complexity (b from −2.2 to 1.7). Open response.</li>
+<li><b>Letter series:</b> eight rule families (b from −2.0 to 1.4). Open response.</li>
+<li><b>Mental rotation:</b> <code>b = −1.5 + 0.009·angle + 0.3·(cells − 5)</code>. The figure is a chiral polyomino and the wrong options are its mirror image.</li>
+<li><b>Verbal:</b> difficulty set by expert judgement (word frequency).</li>
+</ul>
+<h2>Scoring model</h2>
+<ul>
+<li>Three-parameter logistic model (3PL): <code>P(θ) = c + (1 − c) / (1 + e^(−1.7·a·(θ − b)))</code>. Guessing <i>c</i> is 1/(number of options), and 0 for open responses. Discrimination <i>a</i> from 1.2 to 1.3.</li>
+<li>Bayesian EAP estimation with an N(0, 1) prior on a 161-point grid.</li>
+<li>Adaptive testing: each item is generated with the difficulty that maximises information at the current estimate.</li>
+<li>Scale: <code>IQ = 100 + 15·θ</code>; percentile = Φ(θ). Reported between 55 and 145.</li>
+<li>95% confidence interval: <code>IQ ± 1.96 · 15 · 1.3 · SE(θ)</code>. The 1.3 factor comes from a Monte Carlo simulation with deliberate parameter error, so the interval stays honest even if the a priori difficulties are not exact.</li>
+<li>Strengths and weaknesses: flagged only when the difference between an area and the overall score exceeds their combined error.</li>
+<li>Validity indicators: answers under 2 s, the same position chosen repeatedly, and timeouts.</li>
+</ul>
+<h2>Expected precision</h2>
+<p>In a simulation of 1,500 complete tests with errors in item difficulty, the real measurement margin was about ±6 points and the report's interval contained the true value in 95.8% of cases.</p>
+<h2>Main limitation: no population norms</h2>
+<p>The 100/15 scale transforms the model estimate; it is not a norm obtained from a representative sample. The absolute level may therefore be off by several points for everyone alike. This error does not affect the relative profile across areas. The test collects no data, so it cannot be recalibrated with real responses. Above 130 the test discriminates less well, because the hardest items sit around that level.</p>
+<h2>References</h2>
+<ul class="refs">
+<li>Carpenter, P. A., Just, M. A. & Shell, P. (1990). What one intelligence test measures. <i>Psychological Review, 97</i>(3), 404-431.</li>
+<li>Condon, D. M. & Revelle, W. (2014). The International Cognitive Ability Resource. <i>Intelligence, 43</i>, 52-64.</li>
+<li>Embretson, S. E. (1998). A cognitive design system approach to generating valid tests. <i>Psychological Methods, 3</i>(3), 380-396.</li>
+<li>Fischer, G. H. (1973). The linear logistic test model as an instrument in educational research. <i>Acta Psychologica, 37</i>, 359-374.</li>
+<li>International Test Commission (2005). <i>ITC Guidelines on Computer-Based and Internet Delivered Testing</i>.</li>
+<li>McGrew, K. S. (2009). CHC theory and the human cognitive abilities project. <i>Intelligence, 37</i>, 1-10.</li>
+<li>Shepard, R. N. & Metzler, J. (1971). Mental rotation of three-dimensional objects. <i>Science, 171</i>, 701-703.</li>
+</ul>
+</div>
+</article></main>
+<footer class="foot">
+  <p data-lang="es">Resultado orientativo: no son datos médicos ni clínicos ni un diagnóstico.</p>
+  <p data-lang="en">Indicative result: not medical or clinical data, and not a diagnosis.</p>
+  <p><span data-lang="es">Un proyecto de</span><span data-lang="en">A project by</span> <span data-author>Blocklight</span>. <a data-contact href="mailto:pepelacor847@gmail.com">pepelacor847@gmail.com</a>. <span data-lang="es">Código MIT; ítems y textos CC BY-NC-SA 4.0.</span><span data-lang="en">Code MIT; items and text CC BY-NC-SA 4.0.</span></p>
+</footer>
+<script type="module" src="js/i18n.js"></script>
+</body>
+</html>
