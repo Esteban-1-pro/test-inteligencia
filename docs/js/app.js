@@ -24,14 +24,15 @@ function cellSvg(cell, size = 84) {
   for (let i = 0; i < cell.count; i++) out += shapeSvg(cell.shape, x0 + i * step, 42, r, cell.fill);
   return `<svg viewBox="0 0 84 84" width="${size}" height="${size}" aria-hidden="true">${out}</svg>`;
 }
-function polySvg(cells, angle = 0, mirror = false, size = 130) {
+function polySvg(cells0, angle = 0, mirror = false, size = 130) {
+  const cells = mirror ? cells0.map(([x, y]) => [-x, y]) : cells0;
   const cx = cells.reduce((s, c) => s + c[0], 0) / cells.length + 0.5;
   const cy = cells.reduce((s, c) => s + c[1], 0) / cells.length + 0.5;
   // Escala para que la figura quepa girada a cualquier ángulo (radio máximo ≤ 64).
   const rmax = Math.max(...cells.map(([x, y]) => Math.hypot(Math.abs(x + 0.5 - cx) + 0.5, Math.abs(y + 0.5 - cy) + 0.5)));
   const u = Math.min(26, 64 / rmax);
   const rects = cells.map(([x, y]) => `<rect x="${(x - cx) * u}" y="${(y - cy) * u}" width="${u}" height="${u}" fill="#14213d" stroke="#fff" stroke-width="1.5"/>`).join("");
-  return `<svg viewBox="-70 -70 140 140" width="${size}" height="${size}" aria-hidden="true"><g transform="rotate(${angle}) scale(${mirror ? -1 : 1},1)">${rects}</g></svg>`;
+  return `<svg viewBox="-70 -70 140 140" width="${size}" height="${size}" aria-hidden="true"><g transform="rotate(${angle})">${rects}</g></svg>`;
 }
 function matrixHtml(item, optSize = 64) {
   const cells = [...item.cells, null].map((c, i) => `<div class="mcell${i === 8 ? " blank" : ""}">${cellSvg(c)}</div>`).join("");
@@ -151,7 +152,14 @@ async function runSubtests(st) {
 
     for (let k = 0; k < sub.n; k++) {
       const { theta } = st.post.stats();
-      const item = sub.gen(st.rng, optimalB(theta, ...REF[sub.key]), st.usedVerbal, st.lang);
+      // Se evita repetir una pregunta idéntica en la misma sesión.
+      let item, key;
+      for (let tries = 0; tries < 20; tries++) {
+        item = sub.gen(st.rng, optimalB(theta, ...REF[sub.key]), st.usedVerbal, st.lang);
+        key = item.prompt || item.stem || JSON.stringify(item.cells || item.shape);
+        if (!st.seen.has(key)) break;
+      }
+      st.seen.add(key);
       const r = await showItem(item, { part: s, title: name, progress: `${k + 1} / ${sub.n}`, secs: sub.secs });
       const correct = r.resp !== null && item.check(r.resp);
       st.post.update(item, correct);
@@ -220,7 +228,7 @@ function validity(log, hidden = 0) {
 async function startTest(age) {
   const seed = Number(new URL(location.href).searchParams.get("semilla")) || Math.floor(Math.random() * 1e9);
   const st = {
-    seed, lang, rng: mulberry32(seed), post: new Posterior(), usedVerbal: new Set(), log: [],
+    seed, lang, rng: mulberry32(seed), post: new Posterior(), usedVerbal: new Set(), seen: new Set(), log: [],
     idx: { Gf: new Posterior(), Gq: new Posterior(), Gv: new Posterior(), Gc: new Posterior() },
   };
   const t0 = Date.now();

@@ -93,6 +93,10 @@ const NUM_CONFIGS = [
   { id: "prod", b: 1.1, f(r) { let x = randInt(r, 1, 3); return seq(7, (i) => { const v = x; x = x * (i + 1); return v; }); } },
   { id: "difgeo", b: 1.2, f(r) { let x = randInt(r, 1, 10), d = randInt(r, 1, 3); return seq(7, () => { const v = x; x += d; d *= 2; return v; }); } },
   { id: "muladd", b: 1.5, f(r) { const k = pick(r, [-1, 1, 2, 3]); let x = randInt(r, k < 0 ? 2 : 1, 4); return seq(7, () => { const v = x; x = 2 * x + k; return v; }); } },
+  { id: "cube", b: 1.3, f(r) { const n0 = randInt(r, 1, 3), k = randInt(r, -2, 4); return seq(6, (i) => (n0 + i) ** 3 + k); } },
+  { id: "prodprev", b: 1.9, f(r) { const t = [randInt(r, 1, 2), randInt(r, 2, 3)]; while (t.length < 7) t.push(t[t.length - 1] * t[t.length - 2]); return t.slice(0, 7); } },
+  { id: "sqcube", b: 2.0, f(r) { const n0 = randInt(r, 1, 3); return seq(9, (i) => (i % 2 ? (n0 + (i - 1) / 2) ** 3 : (n0 + i / 2) ** 2)); } },
+  { id: "dif3", b: 2.2, f(r) { let x = randInt(r, 1, 9), d = randInt(r, 1, 3), e = randInt(r, 1, 2), g = 1; return seq(7, () => { const v = x; x += d; d += e * g; g++; return v; }); } },
   { id: "mixalt", b: 1.7, f(r) { const a = randInt(r, 2, 9), da = randInt(r, 3, 7), g = randInt(r, 1, 3); return seq(9, (i) => (i % 2 ? g * 2 ** ((i - 1) / 2) : a + da * (i / 2))); } },
 ];
 function seq(n, fn) { return Array.from({ length: n }, (_, i) => fn(i)); }
@@ -121,6 +125,8 @@ const LET_CONFIGS = [
   { id: "lalt", b: 0.6, n: 8, alt: true },
   { id: "lcyc", b: 1.0, n: 8, steps: (r) => shuffle(r, [1, 1, pick(r, [2, 3])]) },
   { id: "lincalt", b: 1.4, n: 8, alt: true, inc: true },
+  { id: "lincback", b: 1.7, n: 6, incBack: true },
+  { id: "lfib", b: 2.0, n: 6, fib: true },
 ];
 
 function genLetter(rng, target) {
@@ -142,6 +148,13 @@ function genLetter(rng, target) {
       const all = [];
       for (let i = 0; i < half; i++) all.push(A[i], B[i]);
       if (all.every((x) => x >= 0 && x <= 25)) out = all.map(L);
+    } else if (cfg.fib || cfg.incBack) {
+      // fib: saltos 1, 1, 2, 3, 5…; incBack: retrocesos 1, 2, 3, 4…
+      const steps = cfg.fib ? [1, 1, 2, 3, 5, 8] : [-1, -2, -3, -4, -5];
+      const start = cfg.fib ? randInt(rng, 0, 4) : randInt(rng, 15, 25);
+      const idx = [start];
+      for (let i = 1; i < cfg.n; i++) idx.push(idx[i - 1] + steps[i - 1]);
+      if (idx.every((x) => x >= 0 && x <= 25)) out = idx.map(L);
     } else {
       const st = cfg.inc ? null : cfg.steps(rng);
       const start = randInt(rng, 0, 25);
@@ -163,7 +176,7 @@ function genLetter(rng, target) {
 
 /* ------------------------- ROTACIÓN MENTAL (Gv) ------------------------ */
 const ROT_CONFIGS = [];
-for (const n of [5, 6, 7, 8])
+for (const n of [5, 6, 7, 8, 9, 10])
   for (const ang of [45, 90, 135, 180]) ROT_CONFIGS.push({ n, ang, b: -1.5 + 0.009 * ang + 0.3 * (n - 5) });
 
 const norm = (cells) => {
@@ -224,26 +237,29 @@ export const VERBAL_BANK = [
   { b: -0.9, s: "Libro es a biblioteca como cuadro es a…", o: ["museo", "pintor", "marco", "pincel", "lienzo", "color"] },
   { b: -0.8, s: "Neurona es a cerebro como ladrillo es a…", o: ["muro", "arcilla", "albañil", "cemento", "horno", "rojo"] },
   { b: -0.6, s: "Arquitecto es a edificio como compositor es a…", o: ["sinfonía", "orquesta", "músico", "piano", "director", "auditorio"] },
-  { b: -0.5, s: "Termómetro es a temperatura como barómetro es a…", o: ["presión", "altura", "viento", "humedad", "lluvia", "distancia"] },
+  { b: -0.8, s: "Termómetro es a temperatura como barómetro es a…", o: ["presión", "volumen", "sonido", "distancia", "velocidad", "peso"] },
   { b: -0.4, s: "Sinónimo de «obsoleto»:", o: ["anticuado", "obstinado", "nuevo", "oscuro", "absoluto", "útil"] },
-  { b: -0.2, s: "Antónimo de «dilatar» (ensanchar):", o: ["contraer", "ampliar", "retrasar", "dilucidar", "extender", "estirar"] },
-  { b: 0.0, s: "Antónimo de «escaso»:", o: ["abundante", "poco", "raro", "caro", "pequeño", "nulo"] },
+  { b: -0.2, s: "Antónimo de «dilatar» (un metal):", o: ["contraer", "ampliar", "retrasar", "dilucidar", "extender", "estirar"] },
+  { b: -0.9, s: "Antónimo de «escaso»:", o: ["abundante", "poco", "raro", "caro", "pequeño", "nulo"] },
   { b: 0.2, s: "Sinónimo de «efímero»:", o: ["pasajero", "eterno", "etéreo", "efusivo", "débil", "lejano"] },
   { b: 0.3, s: "Hipótesis es a experimento como acusación es a…", o: ["juicio", "delito", "cárcel", "juez", "abogado", "culpa"] },
   { b: 0.4, s: "Sinónimo de «exiguo»:", o: ["escaso", "exigente", "enorme", "extraño", "exacto", "joven"] },
-  { b: 0.5, s: "Sinónimo de «diligente»:", o: ["aplicado", "perezoso", "inteligente", "amable", "dirigente", "elegante"] },
-  { b: 0.6, s: "Antónimo de «prolijo» (extenso en exceso):", o: ["conciso", "extenso", "minucioso", "ordenado", "lento", "pulcro"] },
+  { b: 0.3, s: "Sinónimo de «diligente»:", o: ["cuidadoso", "perezoso", "inteligente", "amable", "dirigente", "elegante"] },
+  { b: 0.8, s: "Antónimo de «prolijo»:", o: ["conciso", "extenso", "minucioso", "ordenado", "lento", "pulcro"] },
   { b: 0.8, s: "Sinónimo de «inefable»:", o: ["indescriptible", "incapaz", "ineficaz", "inevitable", "insípido", "infalible"] },
   { b: 0.9, s: "Sinónimo de «pertinaz»:", o: ["obstinado", "pertinente", "breve", "cortés", "perezoso", "puntual"] },
   { b: 1.0, s: "Sinónimo de «pusilánime»:", o: ["cobarde", "valiente", "pequeño", "enfermizo", "generoso", "tranquilo"] },
-  { b: 1.0, s: "Sinónimo de «baladí»:", o: ["insignificante", "valiente", "festivo", "musical", "frecuente", "valioso"] },
+  { b: 1.3, s: "Sinónimo de «baladí»:", o: ["insignificante", "valiente", "festivo", "musical", "frecuente", "valioso"] },
   { b: 1.1, s: "Pródigo es a avaro como locuaz es a…", o: ["taciturno", "hablador", "tacaño", "generoso", "elocuente", "ruidoso"] },
   { b: 1.2, s: "Sinónimo de «acérrimo»:", o: ["tenaz", "ácido", "amargo", "templado", "cercano", "débil"] },
   { b: 1.3, s: "Sinónimo de «abstruso»:", o: ["incomprensible", "abstracto", "absurdo", "obtuso", "abstemio", "sencillo"] },
-  { b: 1.4, s: "Antónimo de «prístino» (puro, original):", o: ["alterado", "original", "puro", "antiguo", "primitivo", "intacto"] },
+  { b: 1.5, s: "Antónimo de «prístino»:", o: ["alterado", "puro", "antiguo", "intacto", "elegante", "rápido"] },
   { b: 1.5, s: "Sinónimo de «conspicuo»:", o: ["ilustre", "oculto", "sospechoso", "conspirador", "discreto", "breve"] },
   { b: 1.6, s: "Sinónimo de «nefando»:", o: ["abominable", "oscuro", "inocente", "nervioso", "nefrítico", "imposible"] },
   { b: 1.8, s: "Sinónimo de «proceloso»:", o: ["tempestuoso", "procesal", "lento", "prolijo", "sereno", "fecundo"] },
+  { b: 1.6, s: "Sinónimo de «exégesis»:", o: ["interpretación", "expulsión", "exageración", "exigencia", "excavación", "éxito"] },
+  { b: 1.7, s: "Sinónimo de «inicuo»:", o: ["injusto", "inocuo", "inicial", "ingenuo", "inútil", "antiguo"] },
+  { b: 1.9, s: "Sinónimo de «procaz»:", o: ["desvergonzado", "perezoso", "procesado", "prolífico", "tímido", "veloz"] },
 ];
 
 // Banco en inglés: mismo enfoque (dificultad por juicio experto); no es una traducción literal.
@@ -257,26 +273,29 @@ export const VERBAL_BANK_EN = [
   { b: -0.9, s: "Book is to library as painting is to…", o: ["museum", "painter", "frame", "brush", "canvas", "colour"] },
   { b: -0.8, s: "Neuron is to brain as brick is to…", o: ["wall", "clay", "builder", "cement", "oven", "red"] },
   { b: -0.6, s: "Architect is to building as composer is to…", o: ["symphony", "orchestra", "musician", "piano", "conductor", "auditorium"] },
-  { b: -0.5, s: "Thermometer is to temperature as barometer is to…", o: ["pressure", "altitude", "wind", "humidity", "rain", "distance"] },
+  { b: -0.8, s: "Thermometer is to temperature as barometer is to…", o: ["pressure", "volume", "sound", "distance", "speed", "weight"] },
   { b: -0.4, s: "Synonym of “obsolete”:", o: ["outdated", "obstinate", "new", "obscure", "absolute", "useful"] },
-  { b: -0.2, s: "Opposite of “expand”:", o: ["contract", "enlarge", "delay", "explain", "extend", "stretch"] },
-  { b: 0.0, s: "Opposite of “scarce”:", o: ["abundant", "few", "rare", "expensive", "small", "none"] },
+  { b: -1.0, s: "Opposite of “expand”:", o: ["contract", "enlarge", "delay", "explain", "extend", "stretch"] },
+  { b: -0.8, s: "Opposite of “scarce”:", o: ["abundant", "few", "rare", "expensive", "small", "none"] },
   { b: 0.2, s: "Synonym of “ephemeral”:", o: ["fleeting", "eternal", "ethereal", "effusive", "weak", "distant"] },
   { b: 0.3, s: "Hypothesis is to experiment as accusation is to…", o: ["trial", "crime", "prison", "judge", "lawyer", "guilt"] },
-  { b: 0.4, s: "Synonym of “meagre”:", o: ["scanty", "eager", "enormous", "strange", "exact", "young"] },
-  { b: 0.5, s: "Synonym of “diligent”:", o: ["industrious", "lazy", "intelligent", "kind", "elegant", "dignified"] },
+  { b: 0.3, s: "Synonym of “meagre”:", o: ["sparse", "eager", "enormous", "strange", "exact", "young"] },
+  { b: 0.3, s: "Synonym of “diligent”:", o: ["industrious", "lazy", "intelligent", "kind", "elegant", "dignified"] },
   { b: 0.6, s: "Opposite of “verbose”:", o: ["concise", "lengthy", "detailed", "orderly", "slow", "neat"] },
-  { b: 0.7, s: "Synonym of “paltry”:", o: ["insignificant", "brave", "festive", "musical", "frequent", "valuable"] },
+  { b: 0.9, s: "Synonym of “paltry”:", o: ["insignificant", "pallid", "palatable", "generous", "frequent", "valuable"] },
   { b: 0.8, s: "Synonym of “ineffable”:", o: ["indescribable", "incapable", "ineffective", "inevitable", "insipid", "infallible"] },
-  { b: 0.9, s: "Synonym of “staunch”:", o: ["steadfast", "acidic", "bitter", "mild", "nearby", "weak"] },
+  { b: 0.9, s: "Synonym of “staunch”:", o: ["steadfast", "stale", "stealthy", "fickle", "hesitant", "bitter"] },
   { b: 1.0, s: "Synonym of “nefarious”:", o: ["wicked", "dark", "innocent", "nervous", "nebulous", "impossible"] },
-  { b: 1.1, s: "Prodigal is to miser as loquacious is to…", o: ["taciturn", "talkative", "stingy", "generous", "eloquent", "noisy"] },
-  { b: 1.2, s: "Synonym of “pertinacious”:", o: ["stubborn", "pertinent", "brief", "courteous", "lazy", "punctual"] },
+  { b: 1.1, s: "Prodigal is to miserly as loquacious is to…", o: ["taciturn", "talkative", "stingy", "generous", "eloquent", "noisy"] },
+  { b: 1.4, s: "Synonym of “pertinacious”:", o: ["stubborn", "pertinent", "brief", "courteous", "lazy", "punctual"] },
   { b: 1.3, s: "Synonym of “abstruse”:", o: ["incomprehensible", "abstract", "absurd", "obtuse", "abstemious", "simple"] },
-  { b: 1.4, s: "Opposite of “pristine”:", o: ["corrupted", "original", "pure", "ancient", "primitive", "intact"] },
+  { b: 1.4, s: "Opposite of “pristine”:", o: ["soiled", "pure", "ancient", "intact", "elegant", "hasty"] },
   { b: 1.5, s: "Synonym of “recondite”:", o: ["obscure", "reconditioned", "recent", "obvious", "reckless", "friendly"] },
   { b: 1.6, s: "Synonym of “pusillanimous”:", o: ["cowardly", "brave", "tiny", "sickly", "generous", "calm"] },
   { b: 1.8, s: "Synonym of “obstreperous”:", o: ["unruly", "obvious", "obedient", "oblique", "quiet", "thorough"] },
+  { b: 1.5, s: "Synonym of “obsequious”:", o: ["servile", "obvious", "obscure", "grateful", "stubborn", "silent"] },
+  { b: 1.7, s: "Synonym of “perspicacious”:", o: ["shrewd", "sweaty", "transparent", "persistent", "talkative", "generous"] },
+  { b: 1.9, s: "Synonym of “inveterate”:", o: ["habitual", "invented", "inverted", "reluctant", "youthful", "furious"] },
 ];
 const BANKS = { es: VERBAL_BANK, en: VERBAL_BANK_EN };
 
