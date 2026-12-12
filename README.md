@@ -19,7 +19,6 @@ Funciona íntegramente en el navegador. Disponible en español e inglés.
 | `docs/js/items.js` | Generadores de ítems originales y bancos verbales (ES/EN). |
 | `docs/tests/` | Pruebas del motor y simulación Monte Carlo: `node docs/tests/run.mjs`. |
 | `investigacion/` | Investigación de base: psicometría, licencias, formato de informe, fiabilidad y simulaciones. |
-| `PLAN.md` | Plan del proyecto: legalidad, diseño, puntuación y riesgos. |
 
 ## Probar en local
 

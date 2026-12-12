@@ -7,3 +7,5 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+# Plan interno del proyecto (no se publica)
+PLAN.md
